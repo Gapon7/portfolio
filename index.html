@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketan Kashyap | Software Engineer & Endurance Athlete</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for tactical telemetry look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tactical: {
+                            950: '#090b08',
+                            900: '#10140f',
+                            800: '#192017',
+                            700: '#253022',
+                            olive: '#4b5e40',
+                            sage: '#789268',
+                            amber: '#d97706',
+                            gold: '#f59e0b',
+                            sand: '#e5e7eb',
+                            muted: '#9ca3af'
+                        }
+                    },
+                    backgroundImage: {
+                        'topo-pattern': "radial-gradient(#253022 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle grid & tactical styling */
+        body {
+            background-color: #090b08;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        .tactical-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(75, 94, 64, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(75, 94, 64, 0.08) 1px, transparent 1px);
+        }
+        .corner-brackets {
+            position: relative;
+        }
+        .corner-brackets::before, .corner-brackets::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: #789268;
+            border-style: solid;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .corner-brackets::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+        .corner-brackets::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+        .corner-brackets:hover::before, .corner-brackets:hover::after {
+            border-color: #f59e0b;
+            width: 16px;
+            height: 16px;
+        }
+        /* Army & Athletic Tactical Animations */
+        @keyframes radarSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes radarSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes tacticalScan {
+            0% { transform: translateY(-100%); opacity: 0; }
+            20% { opacity: 0.35; }
+            80% { opacity: 0.35; }
+            100% { transform: translateY(450%); opacity: 0; }
+        }
+        @keyframes stridePulse {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        @keyframes radarSweepBeam {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes dashMarch {
+            to { stroke-dashoffset: -48; }
+        }
+        @keyframes floatTactical {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(120, 146, 104, 0.45); box-shadow: 0 0 0px rgba(245, 158, 11, 0); }
+            50% { border-color: rgba(245, 158, 11, 0.65); box-shadow: 0 0 22px rgba(245, 158, 11, 0.12); }
+        }
+        @keyframes sonarPing {
+            0% { transform: scale(0.8); opacity: 0.85; }
+            80% { transform: scale(2.4); opacity: 0; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        @keyframes crosshairLock {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.12) rotate(90deg); }
+        }
+        @keyframes tacticalChevronMarch {
+            0%, 100% { opacity: 0.35; transform: translateX(0px); }
+            50% { opacity: 1; transform: translateX(4px); }
+        }
+        @keyframes runnerMarkerSlide {
+            0% { transform: translateX(0px); opacity: 0.9; }
+            50% { transform: translateX(124px); opacity: 1; }
+            100% { transform: translateX(248px); opacity: 0.9; }
+        }
+        @keyframes ecgPulseLine {
+            0% { stroke-dashoffset: 320; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes timelineTracer {
+            0% { top: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        @keyframes badgeSweep {
+            0% { transform: translateX(-150%) skewX(-20deg); }
+            100% { transform: translateX(250%) skewX(-20deg); }
+        }
+        .radar-ring {
+            animation: radarSpin 24s linear infinite;
+        }
+        .radar-ring-reverse {
+            animation: radarSpinReverse 16s linear infinite;
+        }
+        .radar-beam {
+            background: conic-gradient(from 0deg, rgba(245, 158, 11, 0.25) 0deg, rgba(120, 146, 104, 0.08) 45deg, transparent 90deg);
+            animation: radarSweepBeam 6s linear infinite;
+        }
+        .scanline-sweep {
+            animation: tacticalScan 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .tactical-float {
+            animation: floatTactical 4.5s ease-in-out infinite;
+        }
+        .hud-active-glow {
+            animation: borderGlow 4s ease-in-out infinite;
+        }
+        .track-runner-path {
+            stroke-dasharray: 12 12;
+            animation: dashMarch 1.4s linear infinite;
+        }
+        .stride-hover:hover .stride-icon {
+            animation: stridePulse 0.7s ease-in-out infinite;
+        }
+        .sonar-beacon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 1px solid #f59e0b;
+            animation: sonarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        .target-lock-hover:hover .target-reticle {
+            animation: crosshairLock 1.2s ease-in-out infinite;
+        }
+        .chevron-pulse {
+            animation: tacticalChevronMarch 1.8s ease-in-out infinite;
+        }
+        .runner-marker {
+            animation: runnerMarkerSlide 5s ease-in-out infinite alternate;
+        }
+        .ecg-line {
+            stroke-dasharray: 160 160;
+            animation: ecgPulseLine 2.4s linear infinite;
+        }
+        .timeline-pulse-dot {
+            animation: timelineTracer 5s ease-in-out infinite;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: translateX(-150%) skewX(-20deg);
+        }
+        .btn-shimmer:hover::after {
+            animation: badgeSweep 0.75s ease forwards;
+        }
+        .crt-overlay {
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.14) 0px,
+                rgba(0, 0, 0, 0.14) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        }
+        /* Scroll Reveal Utility */
+        .tactical-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tactical-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .progress-fill {
+            width: 0%;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090b08;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #253022;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5e40;
+        }
+    </style>
+</head>
+<body class="tactical-grid antialiased selection:bg-tactical-amber selection:text-tactical-950">
+
+    <!-- Interactive Tactical Radar & Terrain Particle Canvas -->
+    <canvas id="tactical-bg-canvas" class="pointer-events-none fixed inset-0 z-0 opacity-45"></canvas>
+
+    <!-- Subtle Military CRT Scanline Overlay -->
+    <div class="crt-overlay pointer-events-none fixed inset-0 z-40 opacity-35"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-tactical-950/90 backdrop-blur-md border-b border-tactical-800">
+        <!-- Tactical Scroll Mission Progress Bar -->
+        <div class="w-full h-[2px] bg-tactical-900 overflow-hidden">
+            <div id="mission-scroll-bar" class="h-full bg-gradient-to-r from-tactical-olive via-tactical-sage to-tactical-gold w-0 transition-all duration-150"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Callsign / Brand -->
+                <a href="#" class="flex items-center space-x-3 group target-lock-hover">
+                    <div class="relative w-9 h-9 rounded-lg bg-tactical-800 border border-tactical-olive flex items-center justify-center group-hover:border-tactical-gold transition-colors">
+                        <span class="font-mono font-bold text-tactical-gold text-sm tracking-tighter">KK</span>
+                        <span class="target-reticle pointer-events-none absolute -inset-1 border border-dashed border-tactical-gold/0 group-hover:border-tactical-gold/60 rounded-lg transition-colors"></span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white tracking-wide text-sm sm:text-base block leading-none">KETAN KASHYAP</span>
+                        <span class="font-mono text-[10px] text-tactical-sage tracking-widest uppercase">ENG • ENDURANCE • SSB</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#mindset" class="px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-tactical-muted hover:text-white hover:bg-tactical-800/60 transition">01. Mindset & Grit</a>
+                    <a href="#deployments" class="px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-tactical-muted hover:text-white hover:bg-tactical-800/60 transition">02. Experience</a>
+                    <a href="#operations" class="px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-tactical-muted hover:text-white hover:bg-tactical-800/60 transition">03. Projects</a>
+                    <a href="#arsenal" class="px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-tactical-muted hover:text-white hover:bg-tactical-800/60 transition">04. Arsenal</a>
+                    <a href="#education" class="px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-tactical-muted hover:text-white hover:bg-tactical-800/60 transition">05. Academy</a>
+                </nav>
+
+                <!-- CTA, KK//44 Tag & Mobile Toggle -->
+                <div class="flex items-center space-x-3">
+                    <a href="#comms" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-tactical-olive/30 hover:bg-tactical-amber text-white hover:text-tactical-950 border border-tactical-olive hover:border-tactical-amber font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200">
+                        <i data-lucide="radio" class="w-3.5 h-3.5 mr-2"></i> Establish Comms
+                    </a>
+                    <div class="px-2.5 py-1.5 rounded-lg bg-tactical-900 border border-tactical-olive/80 flex items-center space-x-2 shadow-inner">
+                        <span class="relative w-2 h-2 rounded-full bg-tactical-gold sonar-beacon"></span>
+                        <span class="font-mono font-bold text-tactical-gold text-xs sm:text-sm tracking-wider">KK//44</span>
+                    </div>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-tactical-900 border border-tactical-700 text-tactical-sand hover:text-tactical-gold">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tactical-900 border-b border-tactical-800 px-4 pt-2 pb-5 space-y-1">
+            <a href="#mindset" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-mono text-tactical-sand hover:bg-tactical-800 hover:text-tactical-gold">01 // MINDSET & ENDURANCE</a>
+            <a href="#deployments" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-mono text-tactical-sand hover:bg-tactical-800 hover:text-tactical-gold">02 // FIELD DEPLOYMENTS (EXP)</a>
+            <a href="#operations" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-mono text-tactical-sand hover:bg-tactical-800 hover:text-tactical-gold">03 // TACTICAL PROJECTS</a>
+            <a href="#arsenal" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-mono text-tactical-sand hover:bg-tactical-800 hover:text-tactical-gold">04 // TECHNICAL ARSENAL</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-mono text-tactical-sand hover:bg-tactical-800 hover:text-tactical-gold">05 // ACADEMIC TRAINING</a>
+            <a href="#comms" class="mobile-link block mt-3 text-center px-4 py-3 rounded-lg bg-tactical-amber text-tactical-950 font-mono font-bold text-sm uppercase">Establish Comms</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        
+        <!-- HERO SECTION -->
+        <section class="relative py-16 sm:py-24 lg:py-28 border-b border-tactical-800/80 overflow-hidden">
+            <!-- Active Tactical Radar & Athletic Pace Backdrop -->
+            <div class="pointer-events-none absolute -right-24 sm:-right-16 top-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] opacity-40">
+                <div class="radar-ring relative w-full h-full rounded-full border border-dashed border-tactical-sage/70 flex items-center justify-center">
+                    <!-- Rotating Radar Scanner Sweep -->
+                    <div class="radar-beam absolute inset-0 rounded-full"></div>
+                    <div class="radar-ring-reverse w-3/4 h-3/4 rounded-full border border-tactical-olive flex items-center justify-center">
+                        <div class="w-1/2 h-1/2 rounded-full border border-dotted border-tactical-gold/80 flex items-center justify-center">
+                            <span class="w-2.5 h-2.5 rounded-full bg-tactical-gold animate-ping"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Left Column: Briefing -->
+                    <div class="lg:col-span-7 space-y-6 tactical-reveal">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-tactical-900 border border-tactical-700 text-xs font-mono text-tactical-sage">
+                                <span class="relative w-2 h-2 rounded-full bg-tactical-gold sonar-beacon"></span>
+                                <span>LOC: NEW DELHI, IN // STATUS: MISSION READY</span>
+                            </div>
+                            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-tactical-950/90 border border-tactical-800 text-[11px] font-mono text-tactical-gold">
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-tactical-sage"></i>
+                                <span id="live-grid-coords">GRID: 28°36'N 77°12'E • HDG 044°</span>
+                            </div>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                            Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-tactical-sage via-emerald-400 to-tactical-gold">Precision.</span><br>
+                            Trained for <span class="text-tactical-gold">Endurance.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-tactical-muted max-w-2xl leading-relaxed">
+                            Hi, I'm <strong class="text-white">Ketan Kashyap</strong>. I'm a Full-Stack and AI/ML Software Engineer who likes building practical software, autonomous hardware, and clean data tools. Outside of coding, I'm preparing for the <span class="text-tactical-sand font-medium">Army SSB</span> and am a <span class="text-tactical-sand font-medium">multiple-time Half Marathon & 10K finisher</span> currently training for a full marathon—which keeps me disciplined, calm under pressure, and focused on the long run.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#deployments" class="stride-hover btn-shimmer inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-tactical-amber hover:bg-amber-400 text-tactical-950 font-bold text-sm transition shadow-lg shadow-amber-500/10">
+                                <i data-lucide="compass" class="stride-icon w-4 h-4 mr-2"></i> Inspect Service Record
+                            </a>
+                            <a href="#operations" class="stride-hover btn-shimmer inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-tactical-900 hover:bg-tactical-800 text-white border border-tactical-700 hover:border-tactical-sage font-semibold text-sm transition">
+                                <i data-lucide="folder-git-2" class="stride-icon w-4 h-4 mr-2 text-tactical-sage"></i> View Mission Projects
+                            </a>
+                            <a href="KetanKashyap_Resume.pdf" download class="stride-hover btn-shimmer inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-tactical-950 hover:bg-tactical-900 text-tactical-sand hover:text-tactical-gold border border-tactical-800 hover:border-tactical-gold font-mono text-xs uppercase tracking-wider transition">
+                                <i data-lucide="file-down" class="stride-icon w-4 h-4 mr-2 text-tactical-gold"></i> Resume PDF
+                            </a>
+                        </div>
+
+                        <!-- Quick Social / Direct Links -->
+                        <div class="pt-4 flex flex-wrap items-center gap-5 text-xs font-mono text-tactical-muted">
+                            <a href="https://linkedin.com/in/kkashyap23" target="_blank" rel="noopener noreferrer" class="flex items-center hover:text-tactical-gold transition">
+                                <i data-lucide="linkedin" class="w-4 h-4 mr-1.5 text-tactical-sage"></i> linkedin.com/in/kkashyap23
+                            </a>
+                            <a href="https://github.com/Gapon7" target="_blank" rel="noopener noreferrer" class="flex items-center hover:text-tactical-gold transition">
+                                <i data-lucide="github" class="w-4 h-4 mr-1.5 text-tactical-sage"></i> github.com/Gapon7
+                            </a>
+                            <button onclick="copyToClipboard('kkashyap8297@gmail.com', 'Email address')" class="flex items-center hover:text-tactical-gold transition cursor-pointer">
+                                <i data-lucide="mail" class="w-4 h-4 mr-1.5 text-tactical-sage"></i> kkashyap8297@gmail.com
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Tactical Telemetry HUD Card -->
+                    <div class="lg:col-span-5 tactical-reveal" style="transition-delay: 150ms;">
+                        <div class="corner-brackets tactical-float hud-active-glow relative overflow-hidden bg-tactical-900/95 border border-tactical-700 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+                            <!-- Subtle Tactical Scanline -->
+                            <div class="scanline-sweep pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-tactical-gold/15 to-transparent"></div>
+
+                            <div class="flex items-center justify-between border-b border-tactical-800 pb-4 mb-5">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-tactical-gold animate-pulse"></i>
+                                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-white">OPERATIONAL PROFILE</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span id="live-zulu-clock" class="font-mono text-[10px] text-tactical-muted">00:00:00 IST</span>
+                                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-tactical-800 text-tactical-sage border border-tactical-700">UNIT: KK//44</span>
+                                </div>
+                            </div>
+
+                            <!-- Dual Domain Metrics -->
+                            <div class="space-y-4">
+                                <div class="p-3.5 rounded-xl bg-tactical-950/80 border border-tactical-800">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-mono text-xs text-tactical-sage uppercase">CURRENT ASSIGNMENT</span>
+                                        <span class="font-mono text-xs text-tactical-gold">M.TECH AI (2026-28)</span>
+                                    </div>
+                                    <p class="text-sm font-semibold text-white">Graduate Apprentice & .NET / AI Engineer</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-xl bg-tactical-950/80 border border-tactical-800 hover:border-tactical-olive transition-colors">
+                                        <span class="font-mono text-[11px] text-tactical-muted block uppercase">FIELD ROLES</span>
+                                        <span class="stat-counter text-2xl font-extrabold text-white font-mono" data-target="5" data-prefix="0" data-suffix="">05</span>
+                                        <span class="text-[11px] text-tactical-sage block mt-0.5">Academic, Enterprise & IoT</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-tactical-950/80 border border-tactical-800 hover:border-tactical-olive transition-colors">
+                                        <span class="font-mono text-[11px] text-tactical-muted block uppercase">ANALYTICS GAIN</span>
+                                        <span class="stat-counter text-2xl font-extrabold text-tactical-gold font-mono" data-target="25" data-prefix="+" data-suffix="%">+25%</span>
+                                        <span class="text-[11px] text-tactical-sage block mt-0.5">BI & SQL Efficiency</span>
+                                    </div>
+                                </div>
+
+                                <!-- Endurance & SSB Training Tracker with Animated Running Track -->
+                                <div class="p-4 rounded-xl bg-gradient-to-br from-tactical-800/60 to-tactical-950 border border-tactical-olive/50">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-mono text-xs font-bold text-white flex items-center">
+                                            <i data-lucide="activity" class="w-3.5 h-3.5 mr-1.5 text-tactical-gold animate-bounce"></i> ENDURANCE & SSB READINESS
+                                        </span>
+                                        <span id="live-cadence" class="font-mono text-[11px] text-tactical-gold">ACTIVE // 176 SPM</span>
+                                    </div>
+
+                                    <!-- Animated Marathon Route SVG -->
+                                    <div class="my-2.5 bg-tactical-950/90 rounded-lg p-2 border border-tactical-800/80">
+                                        <svg viewBox="0 0 260 32" class="w-full h-6 overflow-visible" aria-hidden="true">
+                                            <path d="M 6 22 Q 45 4, 85 18 T 165 14 T 254 12" fill="none" stroke="#253022" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M 6 22 Q 45 4, 85 18 T 165 14 T 254 12" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" class="track-runner-path"/>
+                                            <circle cx="6" cy="22" r="3.5" fill="#789268"/>
+                                            <circle cx="6" cy="16" r="3" fill="#ffffff" class="runner-marker"/>
+                                            <circle cx="254" cy="12" r="4" fill="#f59e0b"/>
+                                        </svg>
+                                        <div class="flex justify-between font-mono text-[9px] text-tactical-muted px-1">
+                                            <span>START // 0.0 KM</span>
+                                            <span class="text-tactical-sage">ENDURANCE PACE</span>
+                                            <span class="text-tactical-gold">42.2 KM</span>
+                                        </div>
+                                        <!-- Live Athletic Heart-Rate / ECG Pulse Wave -->
+                                        <div class="mt-2 pt-1.5 border-t border-tactical-800/70 flex items-center justify-between gap-2">
+                                            <span class="font-mono text-[9px] text-tactical-sage shrink-0">HR: 154 BPM</span>
+                                            <svg viewBox="0 0 160 20" class="w-full h-4 overflow-visible" aria-hidden="true">
+                                                <polyline fill="none" stroke="#253022" stroke-width="1.2" points="0,10 160,10"/>
+                                                <polyline fill="none" stroke="#789268" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="ecg-line"
+                                                    points="0,10 25,10 32,6 38,14 44,2 50,18 56,10 85,10 92,6 98,14 104,2 110,18 116,10 160,10"/>
+                                            </svg>
+                                            <span class="font-mono text-[9px] text-tactical-gold shrink-0">VO2 MAX</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01: ARMY SSB MINDSET & ENDURANCE ATHLETE ETHOS -->
+        <section id="mindset" class="py-16 sm:py-20 border-b border-tactical-800/80 bg-tactical-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 tactical-reveal">
+                    <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase block mb-2">01 // CORE OPERATING PRINCIPLES</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">How Running & SSB Prep Shape My Work</h2>
+                    <p class="text-tactical-muted mt-2 max-w-3xl text-sm sm:text-base">
+                        Training for the Services Selection Board (SSB) and running long distances teach habits you can't learn from a textbook—showing up every day, staying composed when things break, and working well with a team.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="tactical-reveal tilt-card stride-hover corner-brackets bg-tactical-900 border border-tactical-800 p-6 rounded-2xl hover:border-tactical-olive transition-all duration-300">
+                        <div class="w-11 h-11 rounded-xl bg-tactical-800 border border-tactical-700 flex items-center justify-center mb-4 text-tactical-gold">
+                            <i data-lucide="footprints" class="stride-icon w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Pacing & Consistency</h3>
+                        <p class="text-sm text-tactical-muted leading-relaxed">
+                            Finishing multiple 10Ks and Half Marathons—and now building up to a full 42.2 km marathon—teaches you not to burn out early. Whether I'm testing a robot on the floor or debugging a .NET backend, I keep a steady pace until the job is done right.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="tactical-reveal tilt-card stride-hover corner-brackets bg-tactical-900 border border-tactical-800 p-6 rounded-2xl hover:border-tactical-olive transition-all duration-300" style="transition-delay: 100ms;">
+                        <div class="w-11 h-11 rounded-xl bg-tactical-800 border border-tactical-700 flex items-center justify-center mb-4 text-tactical-gold">
+                            <i data-lucide="compass" class="stride-icon w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Teamwork & Ownership</h3>
+                        <p class="text-sm text-tactical-muted leading-relaxed">
+                            SSB prep revolves around practical problem-solving, clear communication, and taking responsibility. Working onsite with teams at Mphasis and NFI SmartFarm gave me real experience stepping up when plans change.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="tactical-reveal tilt-card stride-hover corner-brackets bg-tactical-900 border border-tactical-800 p-6 rounded-2xl hover:border-tactical-olive transition-all duration-300" style="transition-delay: 200ms;">
+                        <div class="w-11 h-11 rounded-xl bg-tactical-800 border border-tactical-700 flex items-center justify-center mb-4 text-tactical-gold">
+                            <i data-lucide="cpu" class="stride-icon w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Staying Calm Under Pressure</h3>
+                        <p class="text-sm text-tactical-muted leading-relaxed">
+                            Real-world hardware and production code rarely behave like they do in ideal conditions. Endurance sports build the patience needed to troubleshoot tough edge cases without losing focus.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Compact Daily Discipline & Race Milestones Strip -->
+                <div class="mt-8 tactical-reveal bg-tactical-950/90 border border-tactical-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-tactical-gold sonar-beacon shrink-0"></span>
+                        <span class="font-mono text-xs text-tactical-sand uppercase tracking-wider">DAILY ROUTINE & RACE MILESTONES:</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 text-xs font-mono">
+                        <span class="px-3 py-1.5 rounded-lg bg-tactical-900 border border-tactical-800 text-tactical-sage">✓ 10K & 21.1K Half Marathon Finisher</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-tactical-900 border border-tactical-800 text-tactical-gold">◉ Building Toward 42.2K Full Marathon</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-tactical-900 border border-tactical-800 text-tactical-sand">✓ SSB GTO, WAT, TAT & Interview Prep</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: FIELD DEPLOYMENTS (WORK EXPERIENCE) -->
+        <section id="deployments" class="py-16 sm:py-20 border-b border-tactical-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 tactical-reveal">
+                    <div>
+                        <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase block mb-2">02 // SERVICE RECORD</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Field Deployments & Experience</h2>
+                    </div>
+                    <span class="font-mono text-xs text-tactical-sage bg-tactical-900 border border-tactical-800 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+                        5 VERIFIED ASSIGNMENTS // 2025 – PRESENT
+                    </span>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative border-l-2 border-tactical-800 ml-3 sm:ml-6 space-y-10">
+                    <!-- Animated Signal Tracer traveling down the timeline -->
+                    <span class="timeline-pulse-dot pointer-events-none absolute -left-[3px] w-1 h-10 rounded-full bg-gradient-to-b from-transparent via-tactical-gold to-transparent"></span>
+
+                    <!-- Role 0: Graduate Apprentice -->
+                    <div class="relative pl-6 sm:pl-10 tactical-reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tactical-gold border-4 border-tactical-950 ring-4 ring-tactical-gold/20 sonar-beacon"></span>
+                        <div class="corner-brackets bg-tactical-900/95 border border-tactical-olive/80 rounded-2xl p-6 hover:border-tactical-gold transition-all duration-300">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <h3 class="text-xl font-bold text-white">Graduate Apprentice</h3>
+                                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tactical-amber/20 text-tactical-gold border border-tactical-amber/50">CURRENT • DEPARTMENTAL ROLE</span>
+                                    </div>
+                                    <p class="text-tactical-gold font-semibold text-sm mt-0.5">Noida Institute of Technology (CSE - AI Dept.) • Greater Noida, UP</p>
+                                </div>
+                                <span class="font-mono text-xs text-tactical-gold bg-tactical-950 px-3 py-1.5 rounded-lg border border-tactical-olive self-start">
+                                    SEP 2026 – PRESENT
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-tactical-muted">
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Handling <strong class="text-tactical-sand">departmental responsibilities</strong> alongside my M.Tech in Artificial Intelligence, supporting lab sessions, technical documentation, and student project coordination.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Assisting faculty with AI/ML coursework setups, coding workshops, and day-to-day academic operations within the Computer Science department.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Acting as a reliable point of coordination between students and faculty—putting Army SSB leadership, organization, and accountability into daily practice.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 1: Mphasis -->
+                    <div class="relative pl-6 sm:pl-10 tactical-reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tactical-sage border-4 border-tactical-950"></span>
+                        <div class="bg-tactical-900/90 border border-tactical-800 rounded-2xl p-6 hover:border-tactical-olive transition-all duration-300">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <h3 class="text-xl font-bold text-white">Trainee Associate Software Engineer</h3>
+                                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tactical-olive/30 text-tactical-sage border border-tactical-olive">ONSITE</span>
+                                    </div>
+                                    <p class="text-tactical-gold font-semibold text-sm mt-0.5">Mphasis • Pune, Maharashtra</p>
+                                </div>
+                                <span class="font-mono text-xs text-tactical-sand bg-tactical-950 px-3 py-1.5 rounded-lg border border-tactical-800 self-start">
+                                    FEB 2026 – JUN 2026
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-tactical-muted">
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Worked on <strong class="text-tactical-sand">.NET Full Stack</strong> enterprise apps using ASP.NET, MVC, Web API, C#, SQL Server, and frontend tools.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Built new features, fixed production bugs, and integrated APIs across live client projects.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Worked directly with an onsite Agile team to ship reliable updates on tight timelines.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: NFI SmartFarm Solutions -->
+                    <div class="relative pl-6 sm:pl-10 tactical-reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tactical-sage border-4 border-tactical-950"></span>
+                        <div class="bg-tactical-900/90 border border-tactical-800 rounded-2xl p-6 hover:border-tactical-olive transition-all duration-300">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <h3 class="text-xl font-bold text-white">IoT & AIML Intern</h3>
+                                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tactical-olive/30 text-tactical-sage border border-tactical-olive">ONSITE • ROBOTICS</span>
+                                    </div>
+                                    <p class="text-tactical-gold font-semibold text-sm mt-0.5">NFI SmartFarm Solutions • Bengaluru, Karnataka</p>
+                                </div>
+                                <span class="font-mono text-xs text-tactical-sand bg-tactical-950 px-3 py-1.5 rounded-lg border border-tactical-800 self-start">
+                                    NOV 2025 – FEB 2026
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-tactical-muted">
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Built a <strong class="text-tactical-sand">vision-based autonomous cleaning truck</strong> for warehouses, campuses, and industrial floors.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Created a camera-based line-following system using an <strong class="text-tactical-sand">ESP32-S3 camera module</strong>, removing the need for IR sensors or heavy OpenCV processing.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Split vision decisions (ESP32-S3) and motor control (Arduino Mega) across a <strong class="text-tactical-sand">dual-controller setup</strong> connected via UART.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Wrote a brightness-comparison algorithm and pivot-turning logic, spending hours testing and tuning camera angles and motor speeds on real floors.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 3: Infosys -->
+                    <div class="relative pl-6 sm:pl-10 tactical-reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tactical-sage border-4 border-tactical-950"></span>
+                        <div class="bg-tactical-900/90 border border-tactical-800 rounded-2xl p-6 hover:border-tactical-olive transition-all duration-300">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <h3 class="text-xl font-bold text-white">Data Visualization Intern</h3>
+                                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tactical-800 text-tactical-muted border border-tactical-700">REMOTE</span>
+                                    </div>
+                                    <p class="text-tactical-gold font-semibold text-sm mt-0.5">Infosys • Bengaluru, Karnataka</p>
+                                </div>
+                                <span class="font-mono text-xs text-tactical-sand bg-tactical-950 px-3 py-1.5 rounded-lg border border-tactical-800 self-start">
+                                    SEP 2025 – NOV 2025
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-tactical-muted">
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Built interactive dashboards in <strong class="text-tactical-sand">Power BI and Tableau</strong> that improved reporting efficiency by <strong class="text-tactical-gold">25%</strong>.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Worked with different teams to turn messy business data into clear, useful reports.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Cleaned up SQL queries and automated recurring visual reports.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 4: Vaishnav Technologies -->
+                    <div class="relative pl-6 sm:pl-10 tactical-reveal">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tactical-sage border-4 border-tactical-950"></span>
+                        <div class="bg-tactical-900/90 border border-tactical-800 rounded-2xl p-6 hover:border-tactical-olive transition-all duration-300">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <h3 class="text-xl font-bold text-white">Frontend Web Development Intern</h3>
+                                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-tactical-800 text-tactical-muted border border-tactical-700">REMOTE</span>
+                                    </div>
+                                    <p class="text-tactical-gold font-semibold text-sm mt-0.5">Vaishnav Technologies • Serilingampally, Telangana</p>
+                                </div>
+                                <span class="font-mono text-xs text-tactical-sand bg-tactical-950 px-3 py-1.5 rounded-lg border border-tactical-800 self-start">
+                                    MAY 2025 – JUN 2025
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-tactical-muted">
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Built reusable UI components with HTML, CSS, and JavaScript.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Fixed mobile layout issues and reduced page load times by <strong class="text-tactical-gold">15%</strong>.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-tactical-gold mr-2 mt-0.5 shrink-0"></i>
+                                    <span>Talked directly with clients to gather feedback and ship production updates.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: TACTICAL PROJECTS -->
+        <section id="operations" class="py-16 sm:py-20 border-b border-tactical-800/80 bg-tactical-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 tactical-reveal">
+                    <div>
+                        <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase block mb-2">03 // EXECUTED MISSIONS</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Key Engineering Projects</h2>
+                    </div>
+                    <a href="https://github.com/Gapon7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-mono text-xs text-tactical-sage hover:text-tactical-gold transition">
+                        EXPLORE ALL REPOSITORIES ON GITHUB <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Project 1: Student Dropout Analysis -->
+                    <article class="tactical-reveal tilt-card corner-brackets bg-tactical-900 border border-tactical-800 rounded-2xl p-6 flex flex-col justify-between hover:border-tactical-olive transition-all duration-300 group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-tactical-800 text-tactical-gold border border-tactical-700">MACHINE LEARNING</span>
+                                <a href="https://github.com/Gapon7/Student-Dropout-Analysis" target="_blank" rel="noopener noreferrer" aria-label="Student Dropout Analysis GitHub" class="p-2 rounded-lg bg-tactical-950 text-tactical-muted hover:text-white border border-tactical-800 hover:border-tactical-gold transition">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-tactical-gold transition">Student Dropout Analysis</h3>
+                            <p class="text-sm text-tactical-muted leading-relaxed mb-5">
+                                A machine learning tool that predicts which students are at risk of dropping out. Includes data cleaning, classification models, and an interactive dashboard to help schools spot issues early.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Python</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Classification ML</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Interactive Dashboard</span>
+                            </div>
+                            <a href="https://github.com/Gapon7/Student-Dropout-Analysis" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-tactical-950 hover:bg-tactical-800 text-white border border-tactical-800 hover:border-tactical-olive font-mono text-xs transition group/btn">
+                                INSPECT SOURCE CODE <i data-lucide="external-link" class="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Krishi Sadhan -->
+                    <article class="tactical-reveal tilt-card corner-brackets bg-tactical-900 border border-tactical-800 rounded-2xl p-6 flex flex-col justify-between hover:border-tactical-olive transition-all duration-300 group" style="transition-delay: 100ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-tactical-800 text-tactical-gold border border-tactical-700">FULL STACK & IOT</span>
+                                <a href="https://github.com/Gapon7/Krishi_Sadhan" target="_blank" rel="noopener noreferrer" aria-label="Krishi Sadhan GitHub" class="p-2 rounded-lg bg-tactical-950 text-tactical-muted hover:text-white border border-tactical-800 hover:border-tactical-gold transition">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-tactical-gold transition">Krishi Sadhan Website</h3>
+                            <p class="text-sm text-tactical-muted leading-relaxed mb-5">
+                                A web platform built to help farmers easily find farming tools, crop information, and details on government schemes, backed by Raspberry Pi, Python, and JavaScript.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Raspberry Pi</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Python</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">HTML/CSS/JS</span>
+                            </div>
+                            <a href="https://github.com/Gapon7/Krishi_Sadhan" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-tactical-950 hover:bg-tactical-800 text-white border border-tactical-800 hover:border-tactical-olive font-mono text-xs transition group/btn">
+                                INSPECT SOURCE CODE <i data-lucide="external-link" class="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Real Estate Insights Chatbot -->
+                    <article class="tactical-reveal tilt-card corner-brackets bg-tactical-900 border border-tactical-800 rounded-2xl p-6 flex flex-col justify-between hover:border-tactical-olive transition-all duration-300 group" style="transition-delay: 200ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-tactical-800 text-tactical-gold border border-tactical-700">AI DATA ANALYST</span>
+                                <a href="https://github.com/Gapon7/realestate-chatbot" target="_blank" rel="noopener noreferrer" aria-label="Real Estate Insights Chatbot GitHub" class="p-2 rounded-lg bg-tactical-950 text-tactical-muted hover:text-white border border-tactical-800 hover:border-tactical-gold transition">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-tactical-gold transition">Real Estate Insights Chatbot</h3>
+                            <p class="text-sm text-tactical-muted leading-relaxed mb-5">
+                                A chatbot that reads real-estate Excel sheets and answers plain-English questions with summaries, filtered data, and charts. Built with Django REST API and React.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">Django REST</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">React</span>
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-tactical-950 text-tactical-sage border border-tactical-800">NLP & Charts</span>
+                            </div>
+                            <a href="https://github.com/Gapon7/realestate-chatbot" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-tactical-950 hover:bg-tactical-800 text-white border border-tactical-800 hover:border-tactical-olive font-mono text-xs transition group/btn">
+                                INSPECT SOURCE CODE <i data-lucide="external-link" class="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: TECHNICAL ARSENAL (SKILLS) -->
+        <section id="arsenal" class="py-16 sm:py-20 border-b border-tactical-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 tactical-reveal">
+                    <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase block mb-2">04 // CAPABILITIES & LOADOUT</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Arsenal & Leadership Skills</h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap gap-2 mb-8 tactical-reveal" id="skill-filters">
+                    <button data-filter="all" class="skill-tab active px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-tactical-amber text-tactical-950 font-bold transition">All Systems</button>
+                    <button data-filter="languages" class="skill-tab px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-tactical-900 text-tactical-muted border border-tactical-800 hover:text-white transition">Languages</button>
+                    <button data-filter="web" class="skill-tab px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-tactical-900 text-tactical-muted border border-tactical-800 hover:text-white transition">Full-Stack Web</button>
+                    <button data-filter="data" class="skill-tab px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-tactical-900 text-tactical-muted border border-tactical-800 hover:text-white transition">Data & AI/ML</button>
+                    <button data-filter="hardware" class="skill-tab px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-tactical-900 text-tactical-muted border border-tactical-800 hover:text-white transition">Embedded & Tools</button>
+                </div>
+
+                <!-- Skill Matrix Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+                    
+                    <!-- Languages -->
+                    <div data-category="languages" class="skill-card tactical-reveal bg-tactical-900/90 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i data-lucide="terminal" class="w-5 h-5 text-tactical-gold"></i>
+                            <h3 class="font-bold text-white">Programming Languages</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">C#</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">C++</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Java</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- Web Technologies -->
+                    <div data-category="web" class="skill-card tactical-reveal bg-tactical-900/90 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i data-lucide="globe" class="w-5 h-5 text-tactical-gold"></i>
+                            <h3 class="font-bold text-white">Web & Enterprise Stack</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">ASP.NET / MVC</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Web API</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Next.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Node.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Angular</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">HTML5 / CSS3</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">jQuery</span>
+                        </div>
+                    </div>
+
+                    <!-- Data & Analytics -->
+                    <div data-category="data" class="skill-card tactical-reveal bg-tactical-900/90 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-tactical-gold"></i>
+                            <h3 class="font-bold text-white">Data Science & BI</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">TensorFlow</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">NumPy & Matplotlib</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Power BI</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Tableau</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">SQL Server</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Embedded & Platforms -->
+                    <div data-category="hardware" class="skill-card tactical-reveal bg-tactical-900/90 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i data-lucide="circuit-board" class="w-5 h-5 text-tactical-gold"></i>
+                            <h3 class="font-bold text-white">IoT Hardware & Platforms</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">ESP32-S3 Vision</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Arduino Mega</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Raspberry Pi</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Git</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">Zoho CRM</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-tactical-950 border border-tactical-700 text-xs font-mono text-tactical-sand">MS Excel</span>
+                        </div>
+                    </div>
+
+                    <!-- Command & Soft Skills -->
+                    <div data-category="all" class="skill-card tactical-reveal md:col-span-2 bg-tactical-900/90 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i data-lucide="award" class="w-5 h-5 text-tactical-gold"></i>
+                            <h3 class="font-bold text-white">Command Presence, Soft Skills & Activities</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-3.5 rounded-xl bg-tactical-950/80 border border-tactical-800">
+                                <span class="font-mono text-xs text-tactical-sage block mb-1">LEADERSHIP & COMMS</span>
+                                <p class="text-tactical-sand font-medium">Analytical Problem Solving, Public Speaking, Crisp Written & Verbal Communication</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-tactical-950/80 border border-tactical-800">
+                                <span class="font-mono text-xs text-tactical-sage block mb-1">COMPETITIVE & CONTINUOUS TRAINING</span>
+                                <p class="text-tactical-sand font-medium">Coding Competitions, Technical Workshops, Online Certifications, Marathon Conditioning</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: ACADEMIC TRAINING -->
+        <section id="education" class="py-16 sm:py-20 border-b border-tactical-800/80 bg-tactical-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 tactical-reveal">
+                    <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase block mb-2">05 // ACADEMIC FOUNDATION</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Education & Technical Specialization</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- M.Tech -->
+                    <div class="tactical-reveal corner-brackets bg-tactical-900 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-colors">
+                        <div class="flex justify-between items-start gap-4 mb-3">
+                            <div>
+                                <span class="font-mono text-xs text-tactical-gold uppercase">POSTGRADUATE SPECIALIZATION</span>
+                                <h3 class="text-lg font-bold text-white mt-1">Master of Technology in CSE (Artificial Intelligence)</h3>
+                                <p class="text-sm text-tactical-sage font-medium">Noida Institute of Technology • Greater Noida, UP</p>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-tactical-950 border border-tactical-700 text-tactical-sand shrink-0">2026 – 2028</span>
+                        </div>
+                        <p class="text-xs font-mono text-tactical-muted mt-4 pt-4 border-t border-tactical-800">
+                            CORE MODULES: Artificial Intelligence, Machine Learning, Data Structures, Database Systems, Web Development
+                        </p>
+                    </div>
+
+                    <!-- B.Tech -->
+                    <div class="tactical-reveal corner-brackets bg-tactical-900 border border-tactical-800 hover:border-tactical-olive rounded-2xl p-6 transition-colors">
+                        <div class="flex justify-between items-start gap-4 mb-3">
+                            <div>
+                                <span class="font-mono text-xs text-tactical-gold uppercase">UNDERGRADUATE DEGREE</span>
+                                <h3 class="text-lg font-bold text-white mt-1">Bachelor of Technology in Computer Science & Engineering</h3>
+                                <p class="text-sm text-tactical-sage font-medium">Presidency University • Bengaluru, Karnataka</p>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-tactical-950 border border-tactical-700 text-tactical-sand shrink-0">COMPLETED 2026</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-mono text-tactical-muted mt-4 pt-4 border-t border-tactical-800">
+                            <span>COURSEWORK: DS, ML, DBMS, Web Dev</span>
+                            <span class="text-tactical-gold font-bold">CGPA: 7.71</span>
+                        </div>
+                    </div>
+
+                    <!-- 12th Standard -->
+                    <div class="bg-tactical-900/70 border border-tactical-800 rounded-2xl p-5 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-white text-base">Don Bosco School, Alaknanda • New Delhi</h4>
+                            <p class="text-xs text-tactical-muted mt-0.5">12th Standard (PCM with Computer Science), CBSE</p>
+                        </div>
+                        <span class="font-mono text-xs text-tactical-sage bg-tactical-950 px-3 py-1 rounded border border-tactical-800">2022</span>
+                    </div>
+
+                    <!-- 10th Standard -->
+                    <div class="bg-tactical-900/70 border border-tactical-800 rounded-2xl p-5 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-white text-base">Don Bosco School, Alaknanda • New Delhi</h4>
+                            <p class="text-xs text-tactical-muted mt-0.5">10th Standard, CBSE</p>
+                        </div>
+                        <span class="font-mono text-xs text-tactical-sage bg-tactical-950 px-3 py-1 rounded border border-tactical-800">2020</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 06: ESTABLISH COMMS (CONTACT) -->
+        <section id="comms" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 tactical-reveal">
+                <div class="corner-brackets bg-tactical-900 border border-tactical-700 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                    <div class="text-center max-w-2xl mx-auto space-y-4 mb-10">
+                        <span class="scramble-text font-mono text-xs text-tactical-gold tracking-widest uppercase">06 // DIRECT TRANSMISSION</span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white">Let's Connect.</h2>
+                        <p class="text-sm sm:text-base text-tactical-muted leading-relaxed">
+                            Looking for a dependable full-stack or AI/ML developer, working on hardware projects, or just want to talk about marathon training and SSB prep? Reach out directly through any of the channels below.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Email Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-tactical-950 border border-tactical-800 hover:border-tactical-olive transition">
+                            <div class="flex items-center space-x-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-tactical-900 border border-tactical-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4 text-tactical-gold"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="font-mono text-[10px] text-tactical-sage uppercase block">EMAIL</span>
+                                    <a href="mailto:kkashyap8297@gmail.com" class="font-mono text-xs sm:text-sm text-white hover:text-tactical-gold transition truncate block">kkashyap8297@gmail.com</a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('kkashyap8297@gmail.com', 'Email')" class="ml-3 px-3 py-1.5 rounded-lg bg-tactical-800 hover:bg-tactical-olive text-xs font-mono text-tactical-sand transition cursor-pointer shrink-0">
+                                COPY
+                            </button>
+                        </div>
+
+                        <!-- Phone Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-tactical-950 border border-tactical-800 hover:border-tactical-olive transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-tactical-900 border border-tactical-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-4 h-4 text-tactical-gold"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] text-tactical-sage uppercase block">PHONE / WHATSAPP</span>
+                                    <a href="tel:+918826840706" class="font-mono text-xs sm:text-sm text-white hover:text-tactical-gold transition block">+91 8826840706</a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('+91 8826840706', 'Phone number')" class="ml-3 px-3 py-1.5 rounded-lg bg-tactical-800 hover:bg-tactical-olive text-xs font-mono text-tactical-sand transition cursor-pointer shrink-0">
+                                COPY
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn Card -->
+                        <a href="https://linkedin.com/in/kkashyap23" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-tactical-950 border border-tactical-800 hover:border-tactical-gold transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-tactical-900 border border-tactical-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="linkedin" class="w-4 h-4 text-tactical-gold"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] text-tactical-sage uppercase block">LINKEDIN</span>
+                                    <span class="font-mono text-xs sm:text-sm text-white group-hover:text-tactical-gold transition block">linkedin.com/in/kkashyap23</span>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-tactical-muted group-hover:text-tactical-gold transition"></i>
+                        </a>
+
+                        <!-- Location Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-tactical-950 border border-tactical-800">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-tactical-900 border border-tactical-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-tactical-gold"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] text-tactical-sage uppercase block">BASE LOCATION</span>
+                                    <span class="font-mono text-xs sm:text-sm text-tactical-sand block">New Delhi, India</span>
+                                </div>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-1 rounded bg-tactical-900 text-tactical-sage border border-tactical-800">IST (UTC+5:30)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-tactical-800 bg-tactical-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mono text-xs text-tactical-muted">
+                © 2026 <span class="text-white font-semibold">KETAN KASHYAP</span>. BUILT WITH DISCIPLINE & PRECISION.
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="https://linkedin.com/in/kkashyap23" target="_blank" rel="noopener noreferrer" class="text-tactical-muted hover:text-tactical-gold transition text-xs font-mono">LINKEDIN</a>
+                <a href="https://github.com/Gapon7" target="_blank" rel="noopener noreferrer" class="text-tactical-muted hover:text-tactical-gold transition text-xs font-mono">GITHUB</a>
+                <a href="#" class="text-tactical-muted hover:text-tactical-gold transition text-xs font-mono">TOP ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Non-Intrusive Toast Notification (Replaces alert()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-tactical-900 border border-tactical-gold text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-tactical-gold shrink-0"></i>
+            <span id="toast-message" class="font-mono text-xs">Transmission confirmed.</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons & tactical scroll/progress animations
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Top Mission Scroll Progress Bar
+            const scrollBar = document.getElementById('mission-scroll-bar');
+            window.addEventListener('scroll', () => {
+                if (!scrollBar) return;
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                scrollBar.style.width = `${pct}%`;
+            }, { passive: true });
+
+            // Live IST Military Telemetry Clock
+            const zuluClockEl = document.getElementById('live-zulu-clock');
+            function updateMilitaryClock() {
+                if (!zuluClockEl) return;
+                const now = new Date();
+                const istString = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
+                zuluClockEl.textContent = `${istString} IST`;
+            }
+            updateMilitaryClock();
+            setInterval(updateMilitaryClock, 1000);
+
+            // Subtle Compass Bearing / Reconnaissance Telemetry Shift
+            const gridCoordsEl = document.getElementById('live-grid-coords');
+            const headings = [
+                "GRID: 28°36'N 77°12'E • HDG 044°",
+                "GRID: 28°36'N 77°12'E • HDG 045°",
+                "GRID: 28°36'N 77°12'E • HDG 043°",
+                "GRID: 28°36'N 77°12'E • HDG 044°"
+            ];
+            let hIdx = 0;
+            if (gridCoordsEl) {
+                setInterval(() => {
+                    hIdx = (hIdx + 1) % headings.length;
+                    gridCoordsEl.textContent = headings[hIdx];
+                }, 3200);
+            }
+
+            // Trigger endurance & SSB progress bars smoothly on load
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-target');
+                });
+            }, 250);
+
+            // Smooth Count-Up Animation for Telemetry Metrics
+            document.querySelectorAll('.stat-counter').forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                const prefix = counter.getAttribute('data-prefix') || '';
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 1100;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(eased * target);
+                    counter.textContent = `${prefix}${current}${suffix}`;
+                    if (progress < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
+
+            // IntersectionObserver for smooth tactical scroll reveals (with immediate fallback)
+            const revealEls = document.querySelectorAll('.tactical-reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            // Trigger military decode scramble if section header is inside
+                            const scrambleEl = entry.target.querySelector('.scramble-text');
+                            if (scrambleEl && !scrambleEl.dataset.scrambled) {
+                                scrambleText(scrambleEl);
+                            }
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                revealEls.forEach(el => observer.observe(el));
+
+                // Safety fallback so content is never stuck hidden
+                setTimeout(() => {
+                    revealEls.forEach(el => el.classList.add('is-visible'));
+                }, 900);
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
+
+            // Military Telemetry Text Decode Scramble Effect
+            function scrambleText(el) {
+                el.dataset.scrambled = 'true';
+                const finalText = el.textContent;
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789//•';
+                let iteration = 0;
+                const interval = setInterval(() => {
+                    el.textContent = finalText
+                        .split('')
+                        .map((char, idx) => {
+                            if (char === ' ') return ' ';
+                            if (idx < iteration) return finalText[idx];
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        })
+                        .join('');
+                    iteration += 1 / 2;
+                    if (iteration >= finalText.length) {
+                        el.textContent = finalText;
+                        clearInterval(interval);
+                    }
+                }, 24);
+            }
+
+            // Subtle 3D Tactical Card Tilt on Desktop Pointer Move
+            if (window.matchMedia('(pointer: fine)').matches) {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+                    });
+                });
+            }
+
+            // Ambient Tactical Waypoint Particle Network Canvas
+            const bgCanvas = document.getElementById('tactical-bg-canvas');
+            if (bgCanvas) {
+                const ctx = bgCanvas.getContext('2d');
+                let width = (bgCanvas.width = window.innerWidth);
+                let height = (bgCanvas.height = window.innerHeight);
+
+                window.addEventListener('resize', () => {
+                    width = bgCanvas.width = window.innerWidth;
+                    height = bgCanvas.height = window.innerHeight;
+                }, { passive: true });
+
+                const nodeCount = Math.min(28, Math.floor((width * height) / 48000));
+                const nodes = Array.from({ length: nodeCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    isBeacon: Math.random() > 0.8
+                }));
+
+                function drawTacticalField() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < nodes.length; i++) {
+                        const n = nodes[i];
+                        n.x += n.vx;
+                        n.y += n.vy;
+                        if (n.x < 0 || n.x > width) n.vx *= -1;
+                        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                        // Draw subtle waypoint connections
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const m = nodes[j];
+                            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                            if (dist < 150) {
+                                ctx.strokeStyle = `rgba(120, 146, 104, ${(1 - dist / 150) * 0.16})`;
+                                ctx.lineWidth = 0.8;
+                                ctx.beginPath();
+                                ctx.moveTo(n.x, n.y);
+                                ctx.lineTo(m.x, m.y);
+                                ctx.stroke();
+                            }
+                        }
+
+                        // Draw waypoint node
+                        ctx.fillStyle = n.isBeacon ? 'rgba(245, 158, 11, 0.5)' : 'rgba(120, 146, 104, 0.4)';
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.isBeacon ? 2 : 1.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(drawTacticalField);
+                }
+                drawTacticalField();
+            }
+
+            // Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Interactive Skill Filter Tabs
+            const filterTabs = document.querySelectorAll('.skill-tab');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.getAttribute('data-filter');
+
+                    // Update active tab styling
+                    filterTabs.forEach(t => {
+                        t.classList.remove('bg-tactical-amber', 'text-tactical-950', 'font-bold');
+                        t.classList.add('bg-tactical-900', 'text-tactical-muted', 'border', 'border-tactical-800');
+                    });
+                    tab.classList.remove('bg-tactical-900', 'text-tactical-muted', 'border', 'border-tactical-800');
+                    tab.classList.add('bg-tactical-amber', 'text-tactical-950', 'font-bold');
+
+                    // Filter skill cards
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter || category === 'all') {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+
+        // Non-intrusive Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMessage = document.getElementById('toast-message');
+            if (!toastBox || !toastMessage) return;
+
+            toastMessage.textContent = message;
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Safe Clipboard Copy Function (iFrame compatible)
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied to clipboard: ${text}`);
+            } catch (err) {
+                showToast(`Could not auto-copy. Please copy manually: ${text}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
